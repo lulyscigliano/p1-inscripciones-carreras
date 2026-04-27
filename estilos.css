@@ -1,0 +1,188 @@
+/* Autoras: Lara Reyes - Lucero Scigliano */
+* {
+  margin: 0;
+  box-sizing: border-box;
+}
+
+html {
+  background-color: rgb(249, 247, 238);
+}
+
+header {
+  text-align: center;
+  padding: 20px 10px 0px 10px;
+}
+
+img {
+  width: 300px;
+  height: auto;
+  margin-top: 15px;
+}
+
+nav {
+  display: flex;
+  justify-content: flex-start;
+  gap: 5px;
+  margin-top: 15px;
+}
+
+nav button.boton-activo {
+  background-color: #4caf50;
+  color: white;
+  outline: none;
+  border: 1px solid #45a049;
+  border-radius: 4px;
+}
+
+section {
+  background: rgb(213, 244, 212);
+  padding: 20px;
+  margin: 10px;
+  border-radius: 5px;
+}
+
+h2 {
+  margin-bottom: 20px;
+}
+
+div {
+  background: rgb(166, 216, 166);
+  padding: 0 20px 15px 20px;
+  margin: 0 20px 10px 20px;
+  border-radius: 7px;
+}
+
+h3 {
+  padding: 25px 0 15px 0;
+}
+
+form * {
+  display: block;
+}
+
+.input-campo {
+  width: 250px;
+  padding: 5px;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  font-size: 14px;
+}
+
+select {
+  padding: 5px;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+}
+
+#departamento,
+#rubro {
+  width: 250px;
+  font-size: 14px;
+}
+
+.boton-submit {
+  margin-top: 15px;
+}
+
+#tipoDeCorredor {
+  margin: 0;
+  padding: 0;
+  display: flex;
+}
+
+.tipoRadio {
+  margin: 0 20px;
+}
+
+.carreras-checkbox {
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  max-height: 120px;
+  overflow-y: auto;
+  background-color: white;
+  width: 250px;
+  margin-left: 0;
+  padding-left: 0;
+}
+
+.carrera-option {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  background-color: white;
+  padding: 5px 10px;
+}
+
+.carrera-option .checkbox-carrera {
+  width: auto;
+  margin-right: 8px;
+  margin-left: 0;
+}
+
+.carrera-option label {
+  font-size: 14px;
+  cursor: pointer;
+  margin: 0;
+}
+
+.inscripciones {
+  width: 250px;
+  font-size: 14px;
+}
+
+.datosGenerales {
+  padding-bottom: 10px;
+}
+
+#ordenarPor {
+  padding-left: 0;
+  margin-left: 0;
+}
+
+table,
+th,
+td {
+  border: 1px solid black;
+}
+
+#mapa {
+  padding: 0;
+  text-align: left;
+  min-height: 550px;
+  margin: 10px 0;
+  overflow: hidden;
+}
+
+.mapa-contenido {
+  margin-left: -20px;
+}
+
+.mapa-barra-colores {
+  transform: translateX(10px);
+}
+
+footer {
+  background: rgb(240, 244, 212);
+  margin: 10px;
+  padding: 30px;
+  border-radius: 5px;
+  text-align: center;
+}
+
+.boton-pdf {
+  background-color: #388e3c;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.boton-pdf:hover {
+  background-color: #2e7d32;
+}
+
+.corredor-elite {
+  background-color: #fde7f3;
+  color: #d81b60;
+}

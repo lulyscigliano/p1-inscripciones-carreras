@@ -1,0 +1,201 @@
+<!--Autoras: Lara Reyes - Lucero Scigliano-->
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sitio de Corredores</title>
+  <link rel="stylesheet" href="estilos/estilos.css" />
+  <script src="https://www.gstatic.com/charts/loader.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="js/clases.js"></script>
+  <script src="js/main.js"></script>
+</head>
+
+<body>
+  <header>
+    <h1>Sitio de Corredores</h1>
+    <img src="img/corredor.jpg" alt="Corredor Tenya Iida" />
+    <nav>
+      <button id="botonDatos">Datos</button>
+      <button id="botonEstadisticas">Estadísticas</button>
+    </nav>
+  </header>
+  <main>
+    <section>
+      <h2 id="datosTitulo">Datos</h2>
+
+      <div>
+        <h3>Carreras</h3>
+        <form action="#" method="get">
+          <label for="nombreCarrera">Nombre:</label>
+          <input type="text" name="nombreCarrera" id="nombreCarrera" class="input-campo" />
+
+          <label for="departamento">Departamento:</label>
+          <select name="departamento" id="departamento">
+            <option value="1" selected>Montevideo</option>
+            <option value="2">Canelones</option>
+            <option value="3">Maldonado</option>
+            <option value="4">Rocha</option>
+            <option value="5">Treinta y Tres</option>
+            <option value="6">Cerro Largo</option>
+            <option value="7">Rivera</option>
+            <option value="8">Artigas</option>
+            <option value="9">Salto</option>
+            <option value="10">Paysandú</option>
+            <option value="11">Río Negro</option>
+            <option value="12">Soriano</option>
+            <option value="13">Colonia</option>
+            <option value="14">San José</option>
+            <option value="15">Flores</option>
+            <option value="16">Florida</option>
+            <option value="17">Lavalleja</option>
+            <option value="18">Durazno</option>
+            <option value="19">Tacuarembó</option>
+          </select>
+          <label for="fecha">Fecha:</label>
+          <input type="date" name="fecha" id="fecha" class="input-campo" />
+
+          <label for="cupo">Cupo:</label>
+          <input type="number" name="cupo" id="cupo" min="1" max="1000" value="30" class="input-campo" />
+
+          <input type="button" value="Agregar Carrera" id="agregarCarrera" class="boton-submit" />
+        </form>
+      </div>
+
+      <div>
+        <h3>Patrocinadores</h3>
+        <form action="#" method="get">
+          <label for="nombrePatrocinador">Nombre:</label>
+          <input type="text" name="nombrePatrocinador" id="nombrePatrocinador" class="input-campo" />
+          <label for="rubro">Rubro:</label>
+          <select name="rubro" id="rubro">
+            <option value="alimenticio">Alimenticio</option>
+            <option value="banco">Banco</option>
+            <option value="bebidas">Bebidas</option>
+            <option value="farmacia">Farmacia</option>
+            <option value="ropaDeportiva">Ropa Deportiva</option>
+            <option value="estatal">Estatal</option>
+            <option value="general">General</option>
+          </select>
+          <label>Carreras:</label>
+          <div id="patrocinadoresCarreras" class="carreras-checkbox">
+          </div>
+          <input type="button" value="Agregar/Actualizar Patrocinador" class="boton-submit" id="agregarPatrocinador" />
+        </form>
+      </div>
+
+      <div>
+        <h3>Corredores</h3>
+        <form action="#" method="get">
+          <label for="nombreCorredor">Nombre:</label>
+          <input type="text" name="nombreCorredor" id="nombreCorredor" class="input-campo" />
+
+          <label for="edad">Edad:</label>
+          <input type="number" name="edad" id="edad" min="18" class="input-campo" />
+
+          <label for="cedula">Cédula:</label>
+          <input type="text" name="cedula" id="cedula" class="input-campo" />
+
+          <label for="vencimiento">
+            Fecha de vencimiento de ficha médica:
+          </label>
+          <input type="date" name="vencimiento" id="fechaVencimiento" class="input-campo" />
+
+          <div id="tipoDeCorredor">
+            <p>Tipo de corredor:</p>
+            <input type="radio" name="tipo" id="tipoElite" value="elite" class="tipoRadio" />
+            <label for="tipoElite">Deportista de élite</label>
+
+            <input type="radio" name="tipo" id="tipoComun" value="comun" class="tipoRadio" checked />
+            <label for="tipoComun">Deportista común</label>
+          </div>
+
+
+
+          <input type="button" value="Agregar Corredor" class="boton-submit" id="agregarCorredor" />
+        </form>
+      </div>
+
+      <div>
+        <h3>Inscripciones</h3>
+                  <form action="#" method="get">
+            <label for="selectCorredores">Corredores:</label>
+            <select name="corredores" id="selectCorredores" class="inscripciones"></select>
+          <label for="inscripcionesCarreras">Carreras:</label>
+          <select name="inscripcionesCarreras" id="inscripcionesCarreras" class="inscripciones"></select>
+          <input type="button" value="Inscribir" class="boton-submit" id="inscribir" />
+        </form>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="estadisticasTitulo">Estadisticas</h2>
+      <div>
+        <h3>Datos Generales</h3>
+        <p class="datosGenerales" id="promedioInscriptos">Promedio de inscriptos por carrera: sin datos</p>
+        <p class="datosGenerales" id="carrerasConMasInscriptos">Carrera/s con más inscriptos:</p>
+        <ul class="datosGenerales" id="listaCarrerasConMas">
+          <li>sin datos</li>
+        </ul>
+        <p class="datosGenerales" id="carrerasSinInscriptos">Carreras sin inscriptos ordenadas por fecha:</p>
+        <ul class="datosGenerales" id="listaCarrerasSin">
+          <li>sin datos</li>
+        </ul>
+        <p class="datosGenerales" id="porcentajeElite">Porcentaje de corredores de élite: sin datos</p>
+      </div>
+      <div>
+        <h3>Consulta inscriptos</h3>
+        <label for="selectCarreraConsulta">Carrera:</label>
+        <br>
+        <select name="Carrera" id="selectCarreraConsulta"></select>
+        <div id="ordenarPor">Ordenar por:
+          <input type="radio" name="consulta" id="ordenarPorNombre" checked />
+          <label for="ordenarPorNombre" class="tipoRadio">Nombre</label>
+          <input type="radio" name="consulta" id="ordenarPorNumero" />
+          <label for="ordenarPorNumero" class="tipoRadio">Número</label>
+        </div>
+        <table id="tablaInscriptos">
+          <caption>
+            Inscriptos
+          </caption>
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Edad</th>
+              <th>Cédula</th>
+              <th>Ficha Médica</th>
+              <th>Número</th>
+              <th>Comprobante</th>
+            </tr>
+          </thead>
+          <tbody id="tablaInscriptosBody"></tbody>
+        </table>
+      </div>
+      <div>
+        <h3>Visualizar Mapa:</h3>
+        <input type="radio" name="visualizar" id="radioCarreras" checked />
+        <label for="radioCarreras">Por Carreras</label>
+        <input type="radio" name="visualizar" id="radioInscripciones" />
+        <label for="radioInscripciones">Por Inscripciones</label>
+        <div id="mapa"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Progración 1 - Obligatorio 1er semestre 2025 - Autoras:</p>
+    <p>
+      Grupo N1A - Lara Reyes (Número 364368) -
+      <a href="https://www.linkedin.com/in/lara-dominique-reyes/" target="_blank" rel="noopener noreferrer">Link</a>
+    </p>
+    <p>
+      Grupo N1A - Lucero Scigliano (Número 292302) -
+      <a href="https://www.linkedin.com/in/lucero-scigliano-aa5057202/" target="_blank"
+        rel="noopener noreferrer">Link</a>
+    </p>
+  </footer>
+</body>
+
+</html>
